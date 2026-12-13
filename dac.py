@@ -1,14 +1,14 @@
 import random
 
-users = ["Admin", "Petrenko", "Ivanov", "Cybulenko", "Kovalenko"]   # 5 users
-objects = ["File_1", "File_2", "CD-RW"]                             # 3 objects
-bits = {"read": 3, "write": 2, "grant": 1}                          # bit number n
+users = ["Admin", "Petrenko", "Ivanov", "Cybulenko", "Kovalenko"]  
+objects = ["File_1", "File_2", "CD-RW"]                             
+bits = {"read": 3, "write": 2, "grant": 1}                          
 
 random.seed(2026)
 matrix = [[7] * 3 if u == "Admin" else [random.randint(0, 7) for _ in objects]
           for u in users]
 
-def has(value, n):                       # is n-th bit equal to 1?
+def has(value, n):                       
     return (value // 2 ** (n - 1)) % 2 == 1
 
 def text(v):
@@ -43,7 +43,7 @@ while True:
                 print("Operation succeeded.")
             else:
                 print("Operation denied. You do not have permission to perform this action.")
-        elif cmd == "matrix" and name == "Admin":      # admin sees the whole table
+        elif cmd == "matrix" and name == "Admin":     
             for u, row in zip(users, matrix):
                 print(u.ljust(10), [f"{v} ({text(v)})" for v in row])
         elif cmd == "quit":
